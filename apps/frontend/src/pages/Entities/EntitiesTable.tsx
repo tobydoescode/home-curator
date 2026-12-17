@@ -8,14 +8,21 @@ import {
   type ColumnDef,
   type OnChangeFn,
   type RowSelectionState,
+  columnVisibilityFeature,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  rowSelectionFeature,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { Link } from "react-router-dom";
 
 import { SeverityBadge } from "@/components/SeverityBadge";
 import type { EntitiesSortBy, EntitiesSortDir } from "@/hooks/useEntities";
+
+const _features = tableFeatures({
+  rowSelectionFeature,
+  columnVisibilityFeature,
+});
 
 export interface EntityRow {
   entity_id: string;
@@ -92,7 +99,7 @@ export function EntitiesTable({
   onSort,
   columnVisibility,
 }: Props) {
-  const columns: ColumnDef<EntityRow>[] = [
+  const columns: ColumnDef<typeof _features, EntityRow>[] = [
     {
       id: "select",
       header: ({ table }) => {
@@ -259,10 +266,10 @@ export function EntitiesTable({
     },
   ];
 
-  const table = useReactTable({
+  const table = useTable<typeof _features, EntityRow>({
+    features: _features,
     data: rows,
     columns,
-    getCoreRowModel: getCoreRowModel(),
     state: {
       rowSelection: selection,
       columnVisibility: columnVisibility ?? {},

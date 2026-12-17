@@ -12,13 +12,20 @@ import {
   type ColumnDef,
   type OnChangeFn,
   type RowSelectionState,
+  columnVisibilityFeature,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  rowSelectionFeature,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 
 import { SeverityBadge } from "@/components/SeverityBadge";
 import type { DevicesSortBy, DevicesSortDir } from "@/hooks/useDevices";
+
+const _features = tableFeatures({
+  rowSelectionFeature,
+  columnVisibilityFeature,
+});
 
 export interface DeviceRow {
   id: string;
@@ -105,7 +112,7 @@ export function DevicesTable({
   const haOrigin =
     config?.ha_external_url ||
     (typeof window !== "undefined" ? window.location.origin : "");
-  const columns: ColumnDef<DeviceRow>[] = [
+  const columns: ColumnDef<typeof _features, DeviceRow>[] = [
     {
       id: "select",
       header: ({ table }) => {
@@ -221,10 +228,10 @@ export function DevicesTable({
     },
   ];
 
-  const table = useReactTable({
+  const table = useTable<typeof _features, DeviceRow>({
+    features: _features,
     data: rows,
     columns,
-    getCoreRowModel: getCoreRowModel(),
     state: {
       rowSelection: selection,
       columnVisibility: columnVisibility ?? {},
