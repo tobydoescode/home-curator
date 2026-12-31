@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.2.0"],
+  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.3.1"],
   "customManagers": [
     {
       "description": "Home Assistant image pinned by the real-HA test harness. A failing bump PR is an early warning that HA changed a websocket command Home Curator depends on.",
